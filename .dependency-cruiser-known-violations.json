@@ -101,6 +101,11 @@
   },
   {
     "rule": "service-dependencies",
+    "from": "ghost/core/server/services/email-analytics/fetch-brevo-events.ts",
+    "to": "ghost/core/server/lib/brevo/brevo-client.js"
+  },
+  {
+    "rule": "service-dependencies",
     "from": "ghost/core/server/services/email-analytics/fetch-mailgun-events.ts",
     "to": "ghost/core/server/lib/mailgun/mailgun-client.js"
   },
@@ -166,6 +171,11 @@
   },
   {
     "rule": "service-dependencies",
+    "from": "ghost/core/server/services/email-service/brevo-email-provider.js",
+    "to": "@tryghost/logging"
+  },
+  {
+    "rule": "service-dependencies",
     "from": "ghost/core/server/services/email-service/email-renderer.js",
     "to": "fs"
   },
@@ -222,7 +232,7 @@
   {
     "rule": "service-dependencies",
     "from": "ghost/core/server/services/email-service/email-service-wrapper.js",
-    "to": "ghost/core/server/lib/mailgun/mailgun-client.js"
+    "to": "ghost/core/server/lib/bulk-mail/index.js"
   },
   {
     "rule": "service-dependencies",
@@ -352,7 +362,7 @@
   {
     "rule": "service-dependencies",
     "from": "ghost/core/server/services/email-suppression-list/service.js",
-    "to": "ghost/core/server/lib/mailgun/mailgun-client.js"
+    "to": "ghost/core/server/lib/bulk-mail/index.js"
   },
   {
     "rule": "service-dependencies",
