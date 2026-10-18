@@ -46,7 +46,7 @@ export default defineService(
     const events = require('../../lib/common/events');
     const lexicalLib = require('../../lib/lexical');
     const mail = require('../../lib/mail');
-    const MailgunClient = require('../../lib/mailgun/mailgun-client');
+    const { createBulkMailClient } = require('../../lib/bulk-mail');
     const models = require('../../models');
     const linkTracking = require('../link-tracking');
     const settingsHelpers = require('../settings-helpers');
@@ -90,7 +90,7 @@ export default defineService(
       senderPolicy,
       settingsHelpers,
       transactionalMailer: new mail.GhostMailer(),
-      bulkMailer: new MailgunClient({ config, settings: settingsCache }),
+      bulkMailer: createBulkMailClient({ config, settings: settingsCache }),
       renderer,
       verifyEmailTemplate,
       singleUseTokenProvider: new SingleUseTokenProvider({
